@@ -1,6 +1,6 @@
 # Handoff
 
-Current state, and how to pick the project up on a new machine. `CLAUDE.md` explains how the code works. Keep this file up to date: delete what's done.
+Current state, and how to pick the project up on a new machine. `AGENTS.md` explains how the code works. Keep this file up to date: delete what's done.
 
 ## Pending owner tests
 
@@ -94,4 +94,4 @@ Tiles (`public/tracks/`), `node_modules/` and `dist/` are generated, so there's 
 
 - Keep replies short, conclusion first. Answer status questions directly from this file, git and a few reads.
 - Do the work in the main session. Don't launch agent fleets or workflows unasked, even if a session setting encourages them: the owner has been burned by a costly run that produced nothing. If a review helps, use one narrow, cheap agent.
-- The owner's general rules (commit only when told, no writes to databases, and so on) live in their personal `~/.claude/CLAUDE.md`, not in this repo.
+- The owner's general rules (commit only when told, no writes to databases, and so on) live in their shared rules (the claude-config repo), not in this repo.
