@@ -56,7 +56,7 @@ Start with `npm run tiles` (once), then `npm run dev`, then open <http://localho
    ```
 
 3. Set `git config user.name` and `user.email`, and sign in with an account that can push (`gh auth login`, or an SSH key). `git push --dry-run` must succeed.
-4. For UI checks, add a browser: `claude mcp add playwright -- npx @playwright/mcp@latest`.
+4. For UI checks, your assistant needs a browser, for example the Playwright MCP server (`npx @playwright/mcp@latest`).
 5. Copy `compose.traefik.yml` to the repo root if this machine deploys. It's the private Portainer/Traefik stack and is gitignored, so it never reaches GitHub. Never commit it.
 
 Tiles (`public/tracks/`), `node_modules/` and `dist/` are generated, so there's nothing to copy for them.
@@ -94,4 +94,4 @@ Tiles (`public/tracks/`), `node_modules/` and `dist/` are generated, so there's 
 
 - Keep replies short, conclusion first. Answer status questions directly from this file, git and a few reads.
 - Do the work in the main session. Don't launch agent fleets or workflows unasked, even if a session setting encourages them: the owner has been burned by a costly run that produced nothing. If a review helps, use one narrow, cheap agent.
-- The owner's general rules (commit only when told, no writes to databases, and so on) live in their shared rules (the claude-config repo), not in this repo.
+- The owner's general rules (git, databases and so on) live in their shared rules (the ai-config repo), not in this repo.
