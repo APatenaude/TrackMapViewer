@@ -1,4 +1,4 @@
-import { cubicAt, flattenLine, splitCubic, type Cubic } from "../lineGeometry.js";
+import { cubicAt, flattenLine, passingPath, splitCubic, type Cubic } from "../lineGeometry.js";
 import { createPolylineSampler, type PathSampler, type Point } from "../replayPath.js";
 import { TRACK_SCHEMA, type LineNode, type Marker, type TrackDoc, type Vec, type Zone } from "../trackDoc.js";
 import type { LocalizedString } from "../types.js";
@@ -89,23 +89,22 @@ function convert(root: SVGSVGElement, opts: InkscapeImportOptions): TrackDoc {
 			segs = segs.reverse().map((s) => ({ p0: s.p1, c1: s.c2, c2: s.c1, p1: s.p0 }));
 		}
 		const nodes = openNodes(segs);
-		// Any other path in the group is a direction chevron: keep where along the zone it sits.
-		const flat = flattenLine(nodes, false).points;
-		const cum = [0];
-		for (let i = 1; i < flat.length; i++)
-			cum.push(cum[i - 1] + Math.hypot(flat[i].x - flat[i - 1].x, flat[i].y - flat[i - 1].y));
+		const path = passingPath(nodes);
 		const arrows = paths
-			.filter((p) => p !== main)
+			.filter((p) => p !== main && !isHidden(p))
 			.map((p) => {
 				const bb = p.getBBox();
-				const c = xform(toImage(p), { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 });
-				let best = 0;
-				for (let i = 1; i < flat.length; i++) {
-					if (Math.hypot(flat[i].x - c.x, flat[i].y - c.y) < Math.hypot(flat[best].x - c.x, flat[best].y - c.y))
-						best = i;
-				}
-				return Math.round((cum[best] / cum[cum.length - 1]) * 100) / 100;
-			});
+				const m = toImage(p);
+				const at = path.fractionNear(xform(m, { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 }));
+				const { x, y, angle } = path.pose(at);
+				// Keep the shaft, direction and gap in the zone's local frame so edits move the arrow too.
+				const local = new DOMMatrix()
+					.rotate((-angle * 180) / Math.PI)
+					.translate(-x, -y)
+					.multiply(m);
+				return { at, svg: serializeArt(p, local, classStyles) };
+			})
+			.sort((a, b) => a.at - b.at);
 		zones.push({ id: nextId("z"), kind: "passing", nodes, arrows: arrows.length ? arrows : undefined });
 	}
 
@@ -510,9 +509,12 @@ function readClassStyles(root: SVGSVGElement): Map<string, string> {
 
 const DROP_TAGS = new Set(["script", "foreignObject", "image", "metadata", "title", "desc"]);
 
-/** The element's children as markup under one matrix, cleaned of editor noise and anything executable. */
+/** The matrix already includes the element's own transform. Keep standalone shapes as well as groups. */
 function serializeArt(g: SVGGraphicsElement, art: Matrix, classStyles: Map<string, string>): string {
-	const clone = g.cloneNode(true) as Element;
+	const shape = g.cloneNode(true) as Element;
+	shape.removeAttribute("transform");
+	const clone = document.createElementNS("http://www.w3.org/2000/svg", "g");
+	clone.appendChild(shape);
 	const clean = (el: Element): void => {
 		for (const child of Array.from(el.children)) {
 			const style = child.getAttribute("style") ?? "";
@@ -552,8 +554,6 @@ function serializeArt(g: SVGGraphicsElement, art: Matrix, classStyles: Map<strin
 		.replace(/\s+xmlns(:\w+)?="[^"]*"/g, "")
 		.replace(/\s{2,}/g, " ");
 	if (!inner.trim()) return "";
-	// The group's own style (e.g. a shared fill) must wrap the children too.
-	const groupStyle = clone.getAttribute("style");
 	const m = [art.a, art.b, art.c, art.d, art.e, art.f].map(r4).join(" ");
-	return `<g transform="matrix(${m})"${groupStyle ? ` style="${groupStyle.replace(/"/g, "'")}"` : ""}>${inner}</g>`;
+	return `<g transform="matrix(${m})">${inner}</g>`;
 }

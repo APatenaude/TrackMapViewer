@@ -218,7 +218,7 @@ export class Interaction {
 			return;
 		}
 		const s = this.canvas.local(e);
-		const hit = this.hitTest(s);
+		const hit = this.hitTest(s, e.target);
 		const mouse = e.pointerType === "mouse";
 		this.down = { id: e.pointerId, s, time: performance.now(), hit, moved: false, mouse };
 		this.drag = hit ? this.startDrag(hit, s) : null;
@@ -231,7 +231,7 @@ export class Interaction {
 
 	private onMove(e: PointerEvent): void {
 		if (!this.down || e.pointerId !== this.down.id) {
-			if (e.pointerType === "mouse" && !this.drag) this.updateCursor(this.canvas.local(e));
+			if (e.pointerType === "mouse" && !this.drag) this.updateCursor(e);
 			return;
 		}
 		const s = this.canvas.local(e);
@@ -267,9 +267,9 @@ export class Interaction {
 		}
 	}
 
-	private updateCursor(s: Point): void {
+	private updateCursor(e: PointerEvent): void {
 		if (this.tool !== "select") return;
-		const hit = this.hitTest(s);
+		const hit = this.hitTest(this.canvas.local(e), e.target);
 		const grab = hit && hit.type !== "line" && hit.type !== "zone";
 		this.canvas.container.style.cursor = grab ? "grab" : hit ? "pointer" : "";
 	}
@@ -451,7 +451,7 @@ export class Interaction {
 		return this.touch ? 20 : 8;
 	}
 
-	private hitTest(s: Point): Hit | null {
+	private hitTest(s: Point, target: EventTarget | null): Hit | null {
 		const doc = this.store.doc;
 		const sel = this.store.selection;
 		const R = this.radius();
@@ -501,6 +501,13 @@ export class Interaction {
 			}
 		}
 
+		// Imported arrows sit beside their zones and long reference strokes can miss their anchor.
+		if (target instanceof SVGPathElement) {
+			const zone = target.closest("#passing_zones [data-zone]")?.getAttribute("data-zone");
+			if (zone) return { type: "zone", zone };
+			const marker = target.closest("#references [data-id]")?.getAttribute("data-id");
+			if (marker) return { type: "marker", marker };
+		}
 		const markerHit = this.markerAt(doc, s);
 		if (markerHit) return { type: "marker", marker: markerHit };
 

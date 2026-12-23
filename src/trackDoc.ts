@@ -11,7 +11,7 @@ import type { LocalizedString } from "./types.js";
  * Coordinates are background-image pixels (origin top-left, y down).
  */
 
-export const TRACK_SCHEMA = 1;
+export const TRACK_SCHEMA = 2;
 
 /** [dx, dy] in image px. */
 export type Vec = [number, number];
@@ -52,8 +52,10 @@ export interface PassingZone {
 	id: string;
 	kind: "passing";
 	nodes: LineNode[];
-	/** Direction chevrons at these fractions along the path. */
-	arrows?: number[];
+	/** Fractions along the path. Numbers draw chevrons. Imported art is relative to the path tangent. */
+	arrows?: (number | { at: number; svg: string })[];
+	/** Keep the imported style when the editor clears all positions and later adds an arrow. */
+	arrowTemplate?: string;
 }
 
 export type Zone = BrakingZone | PassingZone;
@@ -114,10 +116,12 @@ export interface TrackDoc {
 export function readTrackDoc(raw: unknown): TrackDoc {
 	const doc = raw as Partial<TrackDoc> | null;
 	if (!doc || typeof doc !== "object") throw new Error("track file is not an object");
-	if (doc.schema !== TRACK_SCHEMA) throw new Error(`unsupported track schema ${String(doc.schema)}`);
+	if (doc.schema !== 1 && doc.schema !== TRACK_SCHEMA)
+		throw new Error(`unsupported track schema ${String(doc.schema)}`);
 	if (!doc.slug || !doc.image?.width || !doc.image?.height) throw new Error("track file needs slug and image size");
 	return {
 		...doc,
+		schema: TRACK_SCHEMA,
 		lines: doc.lines ?? [],
 		zones: doc.zones ?? [],
 		markers: doc.markers ?? [],
@@ -144,7 +148,7 @@ export function slugProblem(slug: string): string {
 }
 
 const MARKER_KINDS = new Set<string>(["corner", "label", "apex", "reference", "crest", "car"]);
-const num = (v: unknown): boolean => typeof v === "number" && Number.isFinite(v);
+const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 const vec = (v: unknown): boolean => Array.isArray(v) && v.length === 2 && num(v[0]) && num(v[1]);
 
 /** Everything wrong with a document that readTrackDoc lets through (empty = fine). The build refuses any. */
@@ -177,6 +181,17 @@ export function trackDocProblems(doc: TrackDoc): string[] {
 			if (!vec(z.from) || !vec(z.to)) out.push(`zone ${z.id}: from/to must be [x, y]`);
 		} else if (z.kind === "passing") {
 			nodesProblem(z.nodes, `zone ${z.id}`, 2);
+			if (z.arrowTemplate !== undefined && (typeof z.arrowTemplate !== "string" || !z.arrowTemplate.trim()))
+				out.push(`zone ${z.id}: invalid arrow template`);
+			if (
+				z.arrows !== undefined &&
+				(!Array.isArray(z.arrows) ||
+					z.arrows.some((a) => {
+						const at = num(a) ? a : a?.at;
+						return !num(at) || at < 0 || at > 1 || (!num(a) && (typeof a.svg !== "string" || !a.svg.trim()));
+					}))
+			)
+				out.push(`zone ${z.id}: invalid arrow`);
 		} else {
 			out.push(`zone ${z.id}: unknown kind "${z.kind}"`);
 		}

@@ -115,6 +115,10 @@ body.editor button {
 }
 
 /* ── Map overlays ─────────────────────────────────────────────────────────── */
+.ed-map #passing_zones [data-zone] path,
+.ed-map #references [data-id] path {
+	pointer-events: visiblePainted;
+}
 .editor-screen {
 	position: absolute;
 	inset: 0;

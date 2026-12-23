@@ -141,3 +141,32 @@ export function flattenLine(nodes: LineNode[], closed = true): FlatLine {
 	}
 	return { points, nodeIndex, seg, t };
 }
+
+/** Local frame for passing arrows on an open path. The replay sampler closes its path. */
+export function passingPath(nodes: LineNode[]): {
+	fractionNear(c: Point): number;
+	pose(f: number): Point & { angle: number };
+} {
+	const pts = flattenLine(nodes, false).points;
+	const cum = [0];
+	for (let i = 1; i < pts.length; i++)
+		cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+	const total = cum[cum.length - 1];
+	function fractionNear(c: Point): number {
+		let best = 0;
+		for (let i = 1; i < pts.length; i++) {
+			if (Math.hypot(pts[i].x - c.x, pts[i].y - c.y) < Math.hypot(pts[best].x - c.x, pts[best].y - c.y)) best = i;
+		}
+		return total ? Math.round((cum[best] / total) * 10000) / 10000 : 0;
+	}
+	function pose(f: number): Point & { angle: number } {
+		const d = Math.min(1, Math.max(0, f)) * total;
+		let i = 1;
+		while (i < pts.length - 1 && cum[i] < d) i++;
+		const a = pts[i - 1];
+		const b = pts[i];
+		const t = cum[i] > cum[i - 1] ? (d - cum[i - 1]) / (cum[i] - cum[i - 1]) : 0;
+		return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, angle: Math.atan2(b.y - a.y, b.x - a.x) };
+	}
+	return { fractionNear, pose };
+}

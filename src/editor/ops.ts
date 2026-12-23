@@ -292,9 +292,16 @@ export function addPassing(doc: TrackDoc, nodes: LineNode[]): { doc: TrackDoc; z
 export function setArrows(doc: TrackDoc, zoneId: string, arrows: number[]): TrackDoc {
 	return {
 		...doc,
-		zones: doc.zones.map((z) =>
-			z.id === zoneId && z.kind === "passing" ? { ...z, arrows: arrows.length ? arrows : undefined } : z,
-		),
+		zones: doc.zones.map((z) => {
+			if (z.id !== zoneId || z.kind !== "passing") return z;
+			const template = z.arrows?.find((a) => typeof a === "object")?.svg ?? z.arrowTemplate;
+			const spaced = arrows.map((at, i) => {
+				const previous = z.arrows?.[i];
+				if (typeof previous === "object") return { ...previous, at };
+				return previous === undefined && template ? { at, svg: template } : at;
+			});
+			return { ...z, arrows: spaced.length ? spaced : undefined, arrowTemplate: spaced.length ? undefined : template };
+		}),
 	};
 }
 

@@ -1,4 +1,4 @@
-import { flattenLine, linePathD, type FlatLine } from "./lineGeometry.js";
+import { flattenLine, linePathD, passingPath, type FlatLine } from "./lineGeometry.js";
 import { markerIcon } from "./markerIcons.js";
 import { createPolylineSampler, type PathSampler, type Point } from "./replayPath.js";
 import type { BrakingZone, Marker, MarkerKind, PassingZone, RacingLine, TrackDoc } from "./trackDoc.js";
@@ -202,21 +202,21 @@ function passingZone(zone: PassingZone, px: (m: number) => number): SVGElement {
 	const g = el("g");
 	g.appendChild(el("path", { d: linePathD(zone.nodes, false), ...style }));
 	if (zone.arrows?.length) {
-		const pts = flattenLine(zone.nodes, false).points;
-		const cum = [0];
-		for (let i = 1; i < pts.length; i++)
-			cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
-		const total = cum[cum.length - 1];
+		const path = passingPath(zone.nodes);
 		const len = px(CHEVRON_M);
-		for (const f of zone.arrows) {
-			const d = Math.min(1, Math.max(0, f)) * total;
-			let i = 1;
-			while (i < pts.length - 1 && cum[i] < d) i++;
-			const a = pts[i - 1];
-			const b = pts[i];
-			const t = cum[i] > cum[i - 1] ? (d - cum[i - 1]) / (cum[i] - cum[i - 1]) : 0;
-			const tip = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
-			const ang = Math.atan2(b.y - a.y, b.x - a.x);
+		for (const arrow of zone.arrows) {
+			const tip = path.pose(typeof arrow === "number" ? arrow : arrow.at);
+			const ang = tip.angle;
+			if (typeof arrow !== "number") {
+				const art = el("g", { transform: `translate(${tip.x} ${tip.y}) rotate(${(ang * 180) / Math.PI})` });
+				art.dataset.zone = zone.id;
+				if (!appendArt(art, arrow.svg)) {
+					console.warn(`track: invalid arrow artwork in passing zone ${zone.id}, skipped`);
+					continue;
+				}
+				g.appendChild(art);
+				continue;
+			}
 			const wing = (da: number): string =>
 				`${r1(tip.x - Math.cos(ang + da) * len)} ${r1(tip.y - Math.sin(ang + da) * len)}`;
 			g.appendChild(el("path", { d: `M ${wing(0.5)} L ${r1(tip.x)} ${r1(tip.y)} L ${wing(-0.5)}`, ...style }));
@@ -297,14 +297,15 @@ const ART_TAGS = new Set(["g", "path", "circle", "ellipse", "rect", "line", "pol
 // Parsed + cleaned art per markup string: a render reuses it instead of re-parsing every marker.
 const artCache = new Map<string, Element | null>();
 
-function appendArt(parent: SVGGElement, markup: string): void {
+function appendArt(parent: SVGGElement, markup: string): boolean {
 	let root = artCache.get(markup);
 	if (root === undefined) {
 		root = parseArt(markup);
 		artCache.set(markup, root);
 	}
-	if (!root) return;
+	if (!root?.childElementCount) return false;
 	for (const child of Array.from(root.childNodes)) parent.appendChild(document.importNode(child, true));
+	return true;
 }
 
 /**

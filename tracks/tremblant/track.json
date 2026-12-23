@@ -1,5 +1,5 @@
 {
-	"schema": 1,
+	"schema": 2,
 	"slug": "tremblant",
 	"name": {
 		"en": "Mont-Tremblant",
@@ -1099,7 +1099,12 @@
 					"in": [383.3, -231.7]
 				}
 			],
-			"arrows": [0.36]
+			"arrows": [
+				{
+					"at": 0.3601,
+					"svg": "<g transform=\"matrix(3.7169 -1.8831 1.8831 3.7169 30.1064 2130.8706)\"><path d=\"m 232.28923,-476.28708 -3.56302,11.45883 m 0,0 -3.28992,-6.2591 m 3.28992,6.2591 6.25911,-3.28992\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline;fill:none;stroke:#00ff00\"/></g>"
+				}
+			]
 		},
 		{
 			"id": "z10",
@@ -1118,7 +1123,12 @@
 					"in": [-138.6, 205.3]
 				}
 			],
-			"arrows": [0.52]
+			"arrows": [
+				{
+					"at": 0.5215,
+					"svg": "<g transform=\"matrix(-4.164 0.1496 -0.1496 -4.164 67.9542 88.0096)\"><path d=\"M 15.57863,5.6610158 V 17.661016 m 0,0 -5,-5 m 5,5 5,-5\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline;fill:none;stroke:#00ff00\"/></g>"
+				}
+			]
 		},
 		{
 			"id": "z11",
@@ -1137,7 +1147,12 @@
 					"in": [168.5, 212.3]
 				}
 			],
-			"arrows": [0.43]
+			"arrows": [
+				{
+					"at": 0.4314,
+					"svg": "<g transform=\"matrix(4.1666 0.03 -0.03 4.1666 -48.3627 -93.3952)\"><path d=\"m 12,6 v 12 m 0,0 -5,-5 m 5,5 5,-5\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"stroke:#00ff00\"/></g>"
+				}
+			]
 		},
 		{
 			"id": "z12",
@@ -1163,7 +1178,12 @@
 					"in": [0, 0]
 				}
 			],
-			"arrows": [0.44]
+			"arrows": [
+				{
+					"at": 0.439,
+					"svg": "<g transform=\"matrix(-4.0136 -1.1189 1.1189 -4.0136 -3963.4608 1342.9362)\"><path d=\"m -824.49602,583.18049 -3.89646,-11.34978 m 0,0 6.3526,3.10555 m -6.3526,-3.10555 -3.10555,6.3526\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline;fill:none;stroke:#00ff00\"/></g>"
+				}
+			]
 		},
 		{
 			"id": "z13",
@@ -1217,7 +1237,16 @@
 					"in": [0, 0]
 				}
 			],
-			"arrows": [0.7, 0.16]
+			"arrows": [
+				{
+					"at": 0.1553,
+					"svg": "<g transform=\"matrix(3.7939 1.7225 -1.7225 3.7939 4141.6795 265.9538)\"><path d=\"m -940.09595,335.13049 5.0837,10.86996 m 0,0 -6.64736,-2.41094 m 6.64736,2.41094 2.41094,-6.64736\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline;fill:none;stroke:#00ff00\"/></g>"
+				},
+				{
+					"at": 0.7017,
+					"svg": "<g transform=\"matrix(3.2315 2.6303 -2.6303 3.2315 2029.671 1027.1442)\"><path d=\"m -546.16822,101.56904 7.2144,9.58919 m 0,0 -7.00149,-0.98949 m 7.00149,0.98949 0.9895,-7.00149\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline;fill:none;stroke:#00ff00\"/></g>"
+				}
+			]
 		},
 		{
 			"id": "z14",
@@ -1299,7 +1328,12 @@
 					"in": [0, 0]
 				}
 			],
-			"arrows": [0.45]
+			"arrows": [
+				{
+					"at": 0.4531,
+					"svg": "<g transform=\"matrix(-1.8603 3.7283 -3.7283 -1.8603 -1533.2419 -755.8808)\"><path d=\"m -18.620361,-401.70502 10.7035129,-5.42539 m 0,0 -2.1992199,6.72038 m 2.1992199,-6.72038 -6.7203749,-2.19922\" stroke=\"#000000\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:inline;fill:none;stroke:#00ff00\"/></g>"
+				}
+			]
 		}
 	],
 	"markers": [
@@ -1664,6 +1698,14 @@
 			"line": "main"
 		},
 		{
+			"id": "m106",
+			"kind": "car",
+			"x": 1676.4,
+			"y": 5223.1,
+			"svg": "<g transform=\"matrix(1.9261 3.2519 -3.2519 1.9261 1834.8892 595.4144)\"><path d=\"m -379.05694,333.55053 -2.26821,-1.36264 c -0.60125,-0.3612 -1.49026,0.0148 -1.85145,0.61609 l -4.03313,6.71341 c -0.36109,0.60106 -0.1668,1.3814 0.43445,1.74262 l 2.26823,1.36263 c 0.60104,0.36109 1.3815,0.1666 1.7427,-0.43465 l 4.03314,-6.71342 c 0.36082,-0.60147 0.27533,-1.56295 -0.32573,-1.92404 z m -0.7462,3.27619 -1.35176,2.25008 -0.56708,-0.24853 0.55692,-0.92704 z m 0.11955,-0.82467 c -0.64791,0.63454 -1.41418,1.38438 -1.41418,1.38438 l -2.65573,-1.59546 0.55753,-1.899 c 2.1e-4,1.1e-4 2.0634,0.44735 3.51238,2.11008 z m -4.52317,0.15456 -0.52054,0.86648 -0.48616,-0.38369 1.31571,-2.19008 z m -2.40677,2.81333 1.2004,-1.99818 0.48686,0.38253 -0.94976,1.58094 z m -0.0408,0.74829 0.81442,-0.38646 2.65632,1.59581 0.0419,0.9006 z m 3.81986,0.96205 0.91221,-1.51845 0.56753,0.24777 -1.16436,1.93818 z\" style=\"display:inline;fill:#000000;stroke-width:0.225024\"/></g>",
+			"line": "main"
+		},
+		{
 			"id": "m60",
 			"kind": "reference",
 			"x": 763.6,
@@ -1795,6 +1837,27 @@
 			"x": 2034.2,
 			"y": 7656.1,
 			"svg": "<g transform=\"matrix(3.7795 0 0 3.7795 1089.5329 -3708.2548)\"><path style=\"display:inline;fill:none;stroke:#00ffff;stroke-width:0.529167;stroke-linecap:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1\" d=\"m -292.54979,974.08442 8.55522,14.11584\"/></g>"
+		},
+		{
+			"id": "m107",
+			"kind": "reference",
+			"x": 1982.4,
+			"y": 401.4,
+			"svg": "<g transform=\"matrix(3.7795 0 0 3.7795 1141.3388 3546.3884)\"><path style=\"fill:none;fill-rule:nonzero;stroke:#00ffff;stroke-width:0.5;stroke-dasharray:1;stroke-dashoffset:0\" d=\"m -355.11687,-898.33595 c 0,0 -0.28855,-0.41717 9.01775,-31.02011 3.61546,-11.88914 10.58474,-21.2478 16.91999,-27.83473 7.53844,-7.83792 16.57624,-13.83905 27.05943,-17.34161 7.96568,-2.66144 12.92327,-3.77462 27.08656,-3.76199 15.03573,0.0134 26.19263,4.18649 26.19263,4.18649\"/></g>"
+		},
+		{
+			"id": "m108",
+			"kind": "reference",
+			"x": 352.6,
+			"y": 6035.8,
+			"svg": "<g transform=\"matrix(3.7795 0 0 3.7795 2771.1646 -2087.9619)\"><path style=\"fill:none;fill-rule:nonzero;stroke:#00ffff;stroke-width:0.5;stroke-dasharray:1;stroke-dashoffset:0\" d=\"m -747.77962,588.8479 c 0,0 3.96227,-12.86603 13.26857,-43.46897 3.61546,-11.88914 9.46122,-21.89597 15.8829,-29.34714\"/></g>"
+		},
+		{
+			"id": "m109",
+			"kind": "reference",
+			"x": 1788.1,
+			"y": 6584.9,
+			"svg": "<g transform=\"matrix(3.7795 0 0 3.7795 1335.6005 -2637.0669)\"><path style=\"fill:#00ffff;stroke:#00ffff;stroke-width:0.499999;stroke-linecap:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1\" d=\"m -343.83852,694.41814 -19.07814,6.61144\"/></g>"
 		},
 		{
 			"id": "m79",

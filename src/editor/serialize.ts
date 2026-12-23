@@ -93,7 +93,7 @@ const passingZone = record([
 	["id", plain],
 	["kind", plain],
 	["nodes", list(lineNode)],
-	["arrows", list(num(2))],
+	["arrows", list(num(4))],
 ]);
 const zone: Conv = (v) => ((v as { kind?: unknown } | null)?.kind === "passing" ? passingZone(v) : brakingZone(v));
 const marker = record([
