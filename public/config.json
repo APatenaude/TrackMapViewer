@@ -15,6 +15,12 @@
 			"defaultOpacity": 1.0
 		},
 		{
+			"id": "passing_zones",
+			"label": { "en": "Passing zones", "fr": "Zones de dépassement" },
+			"defaultOn": true,
+			"defaultOpacity": 1.0
+		},
+		{
 			"id": "racing_line",
 			"label": { "en": "Driving line", "fr": "Ligne de conduite" },
 			"defaultOn": true,
@@ -27,7 +33,7 @@
 			"label": { "en": "References", "fr": "Repères" },
 			"defaultOn": true,
 			"defaultOpacity": 1.0,
-			"ids": ["references", "passing_zones", "compression_crest"],
+			"ids": ["references", "compression_crest"],
 			"uprightIds": ["compression_crest"]
 		}
 	]
